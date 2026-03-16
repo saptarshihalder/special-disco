@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASIL Lecture Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-blue: #2c3e8c;
+            --bullet-red: #c02626;
+            --highlight-yellow: #fef0ca;
+            --wavy-blue: #93b8ea;
+            --line-color: #d1d5db;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f9fafb;
+            font-family: 'Kalam', cursive;
+            color: var(--ink-blue);
+            min-height: 100vh;
+        }
+
+        .notebook-page {
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box; /* Prevents padding from making the element wider than 100% */
+            margin: 0 auto; /* Centers the notebook page safely for PDF export */
+            background-color: #ffffff;
+            /* Dotted grid background */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            padding: 40px 60px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+
+        /* Left margin line (optional, to look more like a notebook) */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 40px;
+            width: 1px;
+            background-color: #e5e7eb;
+        }
+
+        h1, h2, h3, p, ul, ol, li {
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed var(--line-color);
+            padding-bottom: 20px;
+        }
+
+        .top-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            /* Wavy underline effect */
+            text-decoration-line: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: var(--wavy-blue);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 6px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #4b5563; /* Slightly grayer blue for subtitle */
+        }
+
+        section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--line-color);
+            padding-bottom: 20px;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-style: italic;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        ul > li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        /* Red dot bullets */
+        ul > li::before {
+            content: '•';
+            color: var(--bullet-red);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .sub-bullet {
+            margin-top: 5px;
+            padding-left: 15px;
+            color: var(--ink-blue);
+        }
+
+        .sub-bullet::before {
+            content: '->';
+            color: var(--ink-blue);
+            margin-right: 5px;
+        }
+
+        ol {
+            list-style: none;
+            counter-reset: my-counter;
+            padding-left: 10px;
+            margin-top: 10px;
+        }
+
+        ol > li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        /* Numbered lists with red numbers and dots */
+        ol > li::before {
+            counter-increment: my-counter;
+            content: counter(my-counter) ".•";
+            color: var(--bullet-red);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-family: sans-serif; /* For clearer numbers */
+            font-size: 0.9rem;
+            top: 4px;
+        }
+        
+        ul > li.member-item {
+            margin-bottom: 45px; /* Larger gap between members */
+        }
+
+        .member-name {
+            background-color: var(--highlight-yellow);
+            padding: 3px 8px;
+            border-radius: 5px;
+            color: #0f172a;
+        }
+
+        strong {
+            font-weight: 700;
+            color: #0f172a; /* Darker text for bold to stand out like black ink */
+        }
+
+        .highlight-symbol {
+            background-color: var(--highlight-yellow);
+            color: var(--bullet-red);
+            padding: 0 4px;
+            border-radius: 3px;
+            font-family: serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .notebook-page {
+                padding: 20px 30px;
+            }
+            .notebook-page::before {
+                left: 15px;
+            }
+            .main-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* PDF Download Button Styles */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--ink-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-family: 'Kalam', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            background-color: #1e293b;
+        }
+
+        /* Hide button during native browser printing as a fallback */
+        @media print {
+            .download-btn { display: none; }
+            body { background: white; }
+            .notebook-page { box-shadow: none; margin: 0; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="download-btn" class="download-btn">⬇ Download PDF</button>
+
+    <div class="notebook-page" id="content-to-download">
+        <header>
+            <h1 class="main-title">BASIL: BUDGET AWARE STATE IMAGINATION LEARNING</h1>
+        
+        </header>
+
+        <section>
+            <h3 class="section-title">TASKS FOR EACH MEMBER</h3>
+            <ul>
+                <li class="member-item"><strong class="member-name">Anshika</strong> &rarr; Encoder-Decoder Pipeline
+                    <ul>
+                        <li><strong>Step 1 — Generate the training data from github:</strong>
+                            <div class="sub-bullet">Clone the github repo and Run the python code training/generate_data.py on the machine</div>
+                            <div class="sub-bullet">This will create a data/ folder with mixed_padded.npy with 100k padded 7×7×3 states from both games</div>
+                        </li>
+                        <li><strong>Step 2 — Build the encoder:</strong>
+                            <div class="sub-bullet">Input: 7×7×3 padded board tensor</div>
+                            <div class="sub-bullet">3 Conv2D layers — 3&rarr;32&rarr;64&rarr;64 channels, 3×3 kernels, ReLU after each</div>
+                            <div class="sub-bullet">Flatten the output</div>
+                            <div class="sub-bullet">One linear layer projecting down to 64 dimensions</div>
+                            <div class="sub-bullet">Output: a 64-dim vector</div>
+                        </li>
+                        <li><strong>Step 3 — Build the decoder:</strong>
+                            <div class="sub-bullet">Input: 64-dim vector</div>
+                            <div class="sub-bullet">One linear layer to expand back up</div>
+                            <div class="sub-bullet">3 transposed Conv2D layers — 64&rarr;64&rarr;32&rarr;3</div>
+                            <div class="sub-bullet">Output: reconstructed 7×7×3 board</div>
+                        </li>
+                        <li><strong>Step 4 — Train:</strong>
+                            <div class="sub-bullet">Load data/mixed_padded.npy</div>
+                            <div class="sub-bullet">Feed board &rarr; encoder &rarr; 64-dim vector &rarr; decoder &rarr; reconstructed board</div>
+                            <div class="sub-bullet">Loss = MSE between original and reconstructed</div>
+                            <div class="sub-bullet">Train until MSE &lt; 0.1</div>
+                            <div class="sub-bullet">Save encoder weights as encoder_pretrained.pt</div>
+                        </li>
+                        <li><strong>Step 5 — Verify:</strong>
+                            <div class="sub-bullet">Pass states through the trained encoder</div>
+                            <div class="sub-bullet">Run t-SNE on the 64-dim vectors</div>
+                            <div class="sub-bullet">Plot them color-coded by game (TTT vs C4)</div>
+                            <div class="sub-bullet">Similar board positions should cluster together</div>
+                        </li>
+                        <li><strong>Step 6 — update the repo with:</strong>
+                            <div class="sub-bullet">models/encoder.py — encoder and decoder classes</div>
+                            <div class="sub-bullet">training/train_encoder.py — training script</div>
+                            <div class="sub-bullet">encoder_pretrained.pt — saved weights</div>
+                            <div class="sub-bullet">create a t-SNE plot image</div>
+                        </li>
+                    </ul>
+                </li>
+                <li class="member-item"><strong class="member-name">Tejal</strong> &rarr; Policy Network & PPO Pipeline
+                    <ul>
+                        <li><strong>Step 1 — Build the policy network:</strong>
+                            <div class="sub-bullet">Takes the 64-dim vector from Anshika's encoder as input.</div>
+                            <div class="sub-bullet">Two shared hidden layers — 64&rarr;128&rarr;128 with ReLU.</div>
+                            <div class="sub-bullet">Splits into 3 to 5 policy heads (initialized with different random weights so they disagree on hard positions).</div>
+                            <div class="sub-bullet">1 shared value head that outputs position evaluation.</div>
+                        </li>
+                        <li><strong>Step 2 — Build the PPO training loop:</strong>
+                            <div class="sub-bullet">Hyperparameters: learning rate 3e-4, gamma 0.99, GAE lambda 0.95, clip epsilon 0.2.</div>
+                            <div class="sub-bullet">Flow: play games &rarr; collect states/actions/rewards &rarr; compute GAE advantages &rarr; update weights.</div>
+                            <div class="sub-bullet"><strong>Important:</strong> Mask illegal moves by setting their logits to negative infinity.</div>
+                        </li>
+                        <li><strong>Step 3 — Test basic PPO first:</strong>
+                            <div class="sub-bullet">Start simple: 1 policy head, no ensemble/planning/uncertainty.</div>
+                            <div class="sub-bullet">Train on Tic-Tac-Toe vs random opponent. Goal: 70% win rate in 500 episodes (print every 50).</div>
+                            <div class="sub-bullet"><em>Do not skip this!</em> If this fails, the fancy stuff won't work either.</div>
+                        </li>
+                        <li><strong>Step 4 — Add the uncertainty check:</strong>
+                            <div class="sub-bullet">K policy heads look at the board. Agree = easy (act fast). Disagree = hard (think deeply).</div>
+                            <div class="sub-bullet">Compute JSD (entropy of avg policy minus avg entropy of individual policies). High JSD = disagreement.</div>
+                            <div class="sub-bullet">If JSD &lt; 1.0 &rarr; Fast path (pick best move from avg policy).</div>
+                            <div class="sub-bullet">If JSD &ge; 1.0 &rarr; Slow path (trigger planning).</div>
+                            <div class="sub-bullet"><em>Fallback:</em> If JSD is weird, just check the max probability of the avg policy (> 0.6 = fast path, < 0.6 = slow path).</div>
+                        </li>
+                        <li><strong>Step 5 — Build the planning module (slow path):</strong>
+                            <div class="sub-bullet">For each legal move, simulate 10 futures looking 5 steps ahead.</div>
+                            <div class="sub-bullet">Pick random future moves, add up discounted rewards (gamma=0.99), average the 10 returns, and pick the best action.</div>
+                            <div class="sub-bullet">Write a <strong>mock world model</strong> (returns random 64-dim vectors and zero rewards) to test the pipeline until the real one is ready.</div>
+                        </li>
+                        <li><strong>Step 6 — Wire everything together (Full BASIL loop):</strong>
+                            <div class="sub-bullet">Board &rarr; Encoder &rarr; K heads &rarr; Calc JSD/Max prob &rarr; Fast or Slow path &rarr; Execute move.</div>
+                        </li>
+                        <li><strong>Step 7 — Build evaluation:</strong>
+                            <div class="sub-bullet">Test vs Random (1000 games).</div>
+                            <div class="sub-bullet">Track % of moves taking fast vs slow path (shows compute savings).</div>
+                            <div class="sub-bullet">Save results cleanly for Saurabh's plots and presentation.</div>
+                        </li>
+                        <li><strong>Step 8 — What you deliver:</strong>
+                            <div class="sub-bullet">models/policy.py, utils/uncertainty.py, models/planning.py, training/train_ppo.py, utils/evaluation.py.</div>
+                            <div class="sub-bullet">A working Tic-Tac-Toe agent hitting 70%+ win rate.</div>
+                        </li>
+                        <li><strong>🚨 What you can start right now:</strong>
+                            <div class="sub-bullet">Do Steps 1 through 3. Use random 64-dim vectors or flattened raw boards as a placeholder until Anshika's encoder is done.</div>
+                        </li>
+                    </ul>
+                </li>
+                <li class="member-item"><strong class="member-name">Saptarshi</strong> &rarr; Mamba World Model Pipeline
+                    <ul>
+                        <li><strong>Step 1 — Install and verify Mamba 2:</strong>
+                            <div class="sub-bullet">Run pip install mamba-ssm on your machine</div>
+                            <div class="sub-bullet">This needs CUDA and a GPU. If it throws errors, try Google Colab with GPU runtime</div>
+                            <div class="sub-bullet">If nothing works, fall back to GRU for now and revisit Mamba later</div>
+                            <div class="sub-bullet">Test it works by just importing: from mamba_ssm import Mamba2 — if that runs without errors you're good</div>
+                        </li>
+                        <li><strong>Step 2 — Build the action embedding:</strong>
+                            <div class="sub-bullet">Each game has a different number of possible actions (TTT has 9, Connect Four has 7)</div>
+                            <div class="sub-bullet">Create a learnable embedding layer that converts any action into a 16-dim vector</div>
+                            <div class="sub-bullet">Use nn.Embedding(max_actions, 16) where max_actions covers the largest game</div>
+                        </li>
+                        <li><strong>Step 3 — Build the world model:</strong>
+                            <div class="sub-bullet">Input: concatenation of Anshika's 64-dim latent vector + 16-dim action embedding = 80-dim total</div>
+                            <div class="sub-bullet">One linear fusion layer (80 &rarr; 128)</div>
+                            <div class="sub-bullet">2 to 4 Mamba 2 blocks with hidden dimension 128</div>
+                            <div class="sub-bullet">Three separate output heads at the end:</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• Next state head: linear layer (128 &rarr; 64) — predicts the next latent state</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• Reward head: linear layer (128 &rarr; 1) — predicts the reward</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• Done head: linear layer (128 &rarr; 1) with sigmoid — predicts if the game ended</div>
+                        </li>
+                        <li><strong>Step 4 — Collect training data:</strong>
+                            <div class="sub-bullet">Play random games using the environments we already have</div>
+                            <div class="sub-bullet">At each step save a tuple: (current_state, action, next_state, reward, done)</div>
+                            <div class="sub-bullet">Pass both current_state and next_state through Anshika's encoder to get their 64-dim vectors</div>
+                            <div class="sub-bullet">If Anshika's encoder isn't ready yet, use random 64-dim vectors as placeholder to test that your model trains without crashing</div>
+                            <div class="sub-bullet">Collect around 50k transitions from each game</div>
+                        </li>
+                        <li><strong>Step 5 — Train the world model:</strong>
+                            <div class="sub-bullet">Feed in (z_t, action) and predict (z_next, reward, done)</div>
+                            <div class="sub-bullet">Loss function has three parts added together:</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• MSE between predicted next state and actual next state</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• 0.5 × squared error between predicted reward and actual reward</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• BCE (binary cross entropy) between predicted done and actual done</div>
+                            <div class="sub-bullet">Train until 1-step prediction accuracy is solid</div>
+                        </li>
+                        <li><strong>Step 6 — Test multi-step prediction:</strong>
+                            <div class="sub-bullet">1-step accuracy is not enough because the planning module rolls out 5 steps ahead</div>
+                            <div class="sub-bullet">Test 5-step accuracy: predict next state, feed that prediction back in as input, repeat 5 times</div>
+                            <div class="sub-bullet">Check if the predicted state after 5 steps still makes sense compared to the real state</div>
+                            <div class="sub-bullet">If 5-step accuracy is terrible the planning module won't work, so this matters a lot</div>
+                        </li>
+                        <li><strong>Step 7 — Expose a clean interface for Tejal:</strong>
+                            <div class="sub-bullet">Tejal's planning module needs to call your world model</div>
+                            <div class="sub-bullet">Give her one simple method: world_model.predict(z_t, action) &rarr; returns (z_next, reward, done)</div>
+                            <div class="sub-bullet">She's building a mock version on her side right now, when your model is ready she just swaps it in</div>
+                            <div class="sub-bullet">Make sure the input and output shapes match exactly — 64-dim in, 64-dim out for state, scalar for reward, scalar for done</div>
+                        </li>
+                        <li><strong>Step 8 — Deliver:</strong>
+                            <div class="sub-bullet">models/world_model.py — Mamba world model class with the predict method</div>
+                            <div class="sub-bullet">training/train_world.py — data collection + training script</div>
+                            <div class="sub-bullet">world_model_pretrained.pt — saved weights</div>
+                            <div class="sub-bullet">1-step and 5-step accuracy numbers as proof it works</div>
+                        </li>
+                        <li><strong>🚨 What you can start right now:</strong>
+                            <div class="sub-bullet">Steps 1 through 3. You don't need Anshika's encoder to build and test the architecture. Use random 64-dim vectors as input to make sure the model trains, the shapes are correct, and Mamba doesn't crash. Once her encoder is ready, plug in real latent vectors and retrain.</div>
+                        </li>
+                    </ul>
+                </li>
+                <li class="member-item"><strong class="member-name">Saurabh</strong> &rarr; Baselines, Experiments & Presentation
+                    <ul>
+                        <li><strong>Step 1 — Build the baseline world models:</strong>
+                            <div class="sub-bullet">You're building 3 alternatives to Saptarshi's Mamba world model — GRU, LSTM, and MLP</div>
+                            <div class="sub-bullet">All three take the exact same input: 64-dim latent vector + 16-dim action embedding = 80-dim</div>
+                            <div class="sub-bullet">All three predict the exact same outputs: next state (64-dim), reward (scalar), done (scalar with sigmoid)</div>
+                            <div class="sub-bullet">All three use the exact same loss function: MSE on next state + 0.5 × squared error on reward + BCE on done</div>
+                            <div class="sub-bullet">The only difference is the middle architecture:</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• GRU: fusion layer &rarr; GRU layer (hidden 128) &rarr; three output heads</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• LSTM: fusion layer &rarr; LSTM layer (hidden 128) &rarr; three output heads</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• MLP: fusion layer &rarr; 2 linear layers (128&rarr;128) with ReLU &rarr; three output heads</div>
+                            <div class="sub-bullet">Train all three on the same data Saptarshi uses</div>
+                        </li>
+                        <li><strong>Step 2 — Build the evaluation script:</strong>
+                            <div class="sub-bullet">One script that takes any trained agent and tests it</div>
+                            <div class="sub-bullet">Play 1000 games against a random opponent</div>
+                            <div class="sub-bullet">Record win rate, loss rate, draw rate</div>
+                            <div class="sub-bullet">Record what percentage of moves used fast path vs slow path</div>
+                            <div class="sub-bullet">Save results as a JSON or CSV so you can plot them later</div>
+                        </li>
+                        <li><strong>Step 3 — Set up experiment logging:</strong>
+                            <div class="sub-bullet">Pick TensorBoard or Weights & Biases, tell the team which one</div>
+                            <div class="sub-bullet">Create configs/default.yaml with all hyperparameters from the paper so nobody guesses:</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• Encoder: latent dim 64, conv channels 32/64/64</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• World model: hidden dim 128, action embedding 16</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• PPO: lr 3e-4, gamma 0.99, lambda 0.95, clip 0.2</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• Planning: k=10 rollouts, horizon H=5</div>
+                            <div class="sub-bullet">&nbsp;&nbsp;&nbsp;&nbsp;• Uncertainty: threshold &tau;=1.0</div>
+                            <div class="sub-bullet">Everyone reads from this file, nobody hardcodes values</div>
+                        </li>
+                        <li><strong>Step 4 — Run the experiments (after everyone merges their code):</strong>
+                            <div class="sub-bullet">Experiment 1: PPO agent vs random opponent — win rate over training. This proves the agent learns</div>
+                            <div class="sub-bullet">Experiment 2: Mamba vs GRU vs LSTM vs MLP — compare 1-step and 5-step prediction accuracy on the same test data. This proves Mamba is better</div>
+                            <div class="sub-bullet">Experiment 3: Always plan (k=10) vs adaptive plan (use JSD trigger) vs never plan (policy only) — compare win rate AND avg simulations per game. Proves adaptive planning saves compute without losing performance</div>
+                            <div class="sub-bullet">Experiment 4: Pretrain encoder on TTT then train policy on Connect Four vs training everything from scratch on Connect Four — compare how many episodes to reach 70% win rate. Proves transfer learning helps</div>
+                            <div class="sub-bullet">Experiment 5: t-SNE plot from Anshika's encoder showing TTT and C4 states clustering by pattern. Proves the encoder learns shared features</div>
+                        </li>
+                        <li><strong>Step 5 — Make the plots:</strong>
+                            <div class="sub-bullet">Training curve — win rate vs episodes for PPO</div>
+                            <div class="sub-bullet">World model comparison — bar chart of 1-step and 5-step accuracy for Mamba/GRU/LSTM/MLP</div>
+                            <div class="sub-bullet">Compute tradeoff — win rate vs average simulations per move for always/adaptive/never plan</div>
+                            <div class="sub-bullet">Transfer learning — training curve for pretrained vs from-scratch on Connect Four</div>
+                            <div class="sub-bullet">t-SNE — scatter plot of encoder latent space colored by game</div>
+                        </li>
+                        <li><strong>Step 6 — Build the presentation:</strong>
+                            <div class="sub-bullet">Title slide, problem statement, architecture diagram (use the flowchart we already have)</div>
+                            <div class="sub-bullet">One slide per experiment with the plot and a one-line takeaway</div>
+                            <div class="sub-bullet">Conclusion slide with the main results</div>
+                            <div class="sub-bullet">Keep it under 15 slides</div>
+                        </li>
+                        <li><strong>Step 7 — Deliver:</strong>
+                            <div class="sub-bullet">models/baselines.py — GRU, LSTM, MLP world models</div>
+                            <div class="sub-bullet">utils/evaluation.py — evaluation script</div>
+                            <div class="sub-bullet">configs/default.yaml — all hyperparameters</div>
+                            <div class="sub-bullet">experiments/ folder with all result files and plots</div>
+                            <div class="sub-bullet">Final presentation slides</div>
+                        </li>
+                        <li><strong>🚨 What you can start right now:</strong>
+                            <div class="sub-bullet">Steps 1 through 3. The baseline models have the same interface as Saptarshi's world model — you don't need his code to build yours. Use random 64-dim vectors to test that all three train without errors. The config file and evaluation script don't depend on anyone. Get these ready so that the moment everyone's code is merged, you just run experiments.</div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- PDF Generation Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        document.getElementById('download-btn').addEventListener('click', () => {
+            const btn = document.getElementById('download-btn');
+            const originalText = btn.innerText;
+            btn.innerText = 'Generating...';
+            
+            const element = document.getElementById('content-to-download');
+            const opt = {
+                margin:       10, // Uniform 10mm margins
+                filename:     'BASIL_Lecture_Notes.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 950 }, // windowWidth gives it a fixed virtual canvas so it never crops
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.innerText = originalText;
+            });
+        });
+    </script>
+</body>
+</html>
